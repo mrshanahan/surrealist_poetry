@@ -59,9 +59,9 @@ class Format:
 
     def __parse(self, pat):
         full_pat = []
-        if not isinstance(pat, list): pat = map(lambda x: x.strip(), pat.split('\n'))
+        if not isinstance(pat, list): pat = list(map(lambda x: x.strip(), pat.split('\n')))
         for line in pat:
-            full_pat.append(map(lambda x: parse_map[x], line))
+            full_pat.append(list(map(lambda x: parse_map[x], line)))
             
         return full_pat
 
@@ -73,4 +73,4 @@ if __name__ == '__main__':
         f = Format()
     else:
         f = Format(sys.argv[1])
-    print '\n' + f.new_poem() + '\n'
+    print('\n' + f.new_poem() + '\n')
